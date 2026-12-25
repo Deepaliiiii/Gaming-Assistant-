@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroVision AI | Vision-Gesture Gaming Telemetry & Analytics Platform</title>
+    <meta name="description" content="AI Vision-Based Gesture Gaming Suite with Real-Time Telemetry, Enterprise Database, and Comparative Analytics Engine. Final Year Major Project (DBIT / VTU).">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Top Cyber Ambient Glow -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-logo">
+                    <span class="brand-icon">🖐️</span>
+                    <span class="brand-pulse"></span>
+                </div>
+                <div class="brand-text">
+                    <h1 class="brand-title">AERO<span class="neon-text">VISION</span> AI</h1>
+                    <span class="brand-subtitle">COGNITIVE TELEMETRY & GESTURE GAMING SUITE</span>
+                </div>
+                <div class="academic-badge">
+                    <span class="badge-dot"></span>
+                    <span>VTU Major Project | CSE</span>
+                </div>
+            </div>
+
+            <!-- Header Controls & Active User -->
+            <div class="header-actions">
+                <!-- MongoDB Atlas Real-Time Cloud Status Badge -->
+                <div id="mongo-status-badge" class="cloud-db-badge" title="Click to configure MongoDB Atlas Real-Time Cloud Keys">
+                    <span id="mongo-status-dot" class="cloud-dot dot-yellow"></span>
+                    <span id="mongo-status-text">MongoDB Atlas</span>
+                </div>
+
+                <button id="btn-launch-game" class="btn btn-launch" title="Launch Pygame Vision Game">
+                    <span class="btn-icon">🎮</span>
+                    <span>Launch Game</span>
+                </button>
+
+                <!-- Active User Profile Chip -->
+                <div id="user-profile-chip" class="user-chip" title="Click to view/switch user">
+                    <span id="nav-user-avatar" class="user-avatar">⚡</span>
+                    <div class="user-details">
+                        <span id="nav-user-name" class="user-name">Alex 'Cyber' Vance</span>
+                        <span id="nav-user-tier" class="user-tier tier-grandmaster">Grandmaster</span>
+                    </div>
+                </div>
+
+                <button id="btn-open-auth" class="btn btn-ghost" title="Login / Register">
+                    <span>Switch / Login</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <div class="tabs-container">
+                <button class="nav-tab active" data-tab="tab-overview">
+                    <span class="tab-icon">📊</span>
+                    <span>Analytics Overview</span>
+                </button>
+                <button class="nav-tab" data-tab="tab-compare">
+                    <span class="tab-icon">⚔️</span>
+                    <span>Compare Players</span>
+                </button>
+                <button class="nav-tab" data-tab="tab-leaderboard">
+                    <span class="tab-icon">🏆</span>
+                    <span>Global Leaderboard</span>
+                </button>
+                <button class="nav-tab" data-tab="tab-history">
+                    <span class="tab-icon">📜</span>
+                    <span>Session Logs</span>
+                </button>
+                <button class="nav-tab" data-tab="tab-architecture">
+                    <span class="tab-icon">🏛️</span>
+                    <span>Major Project Architecture</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        <!-- Notification Toast -->
+        <div id="toast" class="toast hidden"></div>
+
+        <!-- TAB 1: ANALYTICS OVERVIEW -->
+        <section id="tab-overview" class="tab-pane active">
+            <!-- Quick Demo Profile Selector Bar -->
+            <div class="quick-profile-bar">
+                <span class="quick-title">⚡ Quick Switch Profile (Demo):</span>
+                <div class="quick-chips" id="quick-profile-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- KPI Metric Cards Grid -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">ALL-TIME HIGH SCORE</span>
+                        <span class="kpi-icon">🏆</span>
+                    </div>
+                    <div class="kpi-value neon-cyan" id="kpi-high-score">0</div>
+                    <div class="kpi-footer">
+                        <span>Average: <strong id="kpi-avg-score">0</strong></span>
+                        <span class="kpi-tag" id="kpi-std-score">±0 σ</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">AVG REACTION LATENCY</span>
+                        <span class="kpi-icon">⚡</span>
+                    </div>
+                    <div class="kpi-value neon-green" id="kpi-reaction-time">0 ms</div>
+                    <div class="kpi-footer">
+                        <span>Best: <strong id="kpi-min-reaction">0 ms</strong></span>
+                        <span class="kpi-tag benchmark-tag" id="kpi-reaction-zone">Pro Reflex</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">GESTURE ACCURACY</span>
+                        <span class="kpi-icon">🎯</span>
+                    </div>
+                    <div class="kpi-value neon-purple" id="kpi-accuracy">0%</div>
+                    <div class="kpi-footer">
+                        <span>Max Combo: <strong id="kpi-combo">0x</strong></span>
+                        <span class="kpi-tag" id="kpi-grade-tag">Grade: S+</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">COGNITIVE SKILL INDEX</span>
+                        <span class="kpi-icon">🧠</span>
+                    </div>
+                    <div class="kpi-value neon-amber" id="kpi-skill-index">0.0</div>
+                    <div class="kpi-footer">
+                        <span>Games: <strong id="kpi-total-games">0</strong></span>
+                        <span class="kpi-tier-badge" id="kpi-tier-badge">Bronze</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Visualizations Grid -->
+            <div class="charts-grid">
+                <!-- Chart 1: Performance Timeline -->
+                <div class="chart-card span-2">
+                    <div class="chart-header">
+                        <div>
+                            <h3 class="chart-title">Session Performance Progression</h3>
+                            <p class="chart-subtitle">Chronological score trajectory across gameplay runs</p>
+                        </div>
+                        <div class="chart-legend-badge">
+                            <span class="dot cyan"></span> Score
+                            <span class="dot amber"></span> Trend Moving Avg
+                        </div>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="chart-scores"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Cognitive Latency Benchmark -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3 class="chart-title">Reflex Latency Analysis</h3>
+                            <p class="chart-subtitle">Reaction delay from hazard alert to counter-gesture (ms)</p>
+                        </div>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="chart-reaction"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 3: Gesture Distribution Breakdown -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3 class="chart-title">Gesture Execution Profile</h3>
+                            <p class="chart-subtitle">Distribution of recognized physical hand gestures</p>
+                        </div>
+                    </div>
+                    <div class="chart-body chart-body-doughnut">
+                        <canvas id="chart-gestures"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: COMPARE PLAYERS ARENA -->
+        <section id="tab-compare" class="tab-pane">
+            <div class="section-hero">
+                <div class="hero-text">
+                    <h2 class="hero-title">Head-to-Head Player Comparison Studio</h2>
+                    <p class="hero-subtitle">Statistical hypothesis testing, multi-axis radar benchmarks, and reflex performance differential.</p>
+                </div>
+            </div>
+
+            <!-- Player Selectors -->
+            <div class="compare-selectors-bar">
+                <div class="selector-group">
+                    <label for="compare-user-1">Select Player 1 (Blue):</label>
+                    <select id="compare-user-1" class="cyber-select"></select>
+                </div>
+
+                <div class="vs-badge">VS</div>
+
+                <div class="selector-group">
+                    <label for="compare-user-2">Select Player 2 (Magenta):</label>
+                    <select id="compare-user-2" class="cyber-select"></select>
+                </div>
+
+                <button id="btn-run-compare" class="btn btn-primary">
+                    <span>Analyze Comparison</span>
+                </button>
+            </div>
+
+            <!-- Comparison Summary Hero Cards -->
+            <div class="compare-cards-grid">
+                <div class="player-card card-player-1" id="card-player-1">
+                    <div class="player-avatar" id="p1-avatar">⚡</div>
+                    <h3 class="player-name" id="p1-name">Player 1</h3>
+                    <span class="player-tier" id="p1-tier">Tier</span>
+                    <div class="player-stat-row">
+                        <span>High Score:</span>
+                        <strong id="p1-score">0</strong>
+                    </div>
+                    <div class="player-stat-row">
+                        <span>Avg Reaction:</span>
+                        <strong id="p1-rx">0 ms</strong>
+                    </div>
+                    <div class="player-stat-row">
+                        <span>Accuracy:</span>
+                        <strong id="p1-acc">0%</strong>
+                    </div>
+                    <div class="player-stat-row">
+                        <span>Skill Index:</span>
+                        <strong id="p1-index">0.0</strong>
+                    </div>
+                </div>
+
+                <!-- Comparison Delta Center Card -->
+                <div class="delta-center-card">
+                    <h4 class="delta-title">HEAD-TO-HEAD DELTA</h4>
+                    <div class="delta-metric">
+                        <span class="delta-label">High Score Margin</span>
+                        <span class="delta-val" id="delta-score">+0 pts</span>
+                    </div>
+                    <div class="delta-metric">
+                        <span class="delta-label">Reflex Speed Margin</span>
+                        <span class="delta-val" id="delta-rx">+0 ms</span>
+                    </div>
+                    <div class="delta-metric">
+                        <span class="delta-label">Accuracy Precision</span>
+                        <span class="delta-val" id="delta-acc">+0%</span>
+                    </div>
+                    <div class="winner-announcement">
+                        <span>STATISTICAL ADVANTAGE:</span>
+                        <h3 id="delta-leader" class="winner-name">Tied</h3>
+                    </div>
+                </div>
+
+                <div class="player-card card-player-2" id="card-player-2">
+                    <div class="player-avatar" id="p2-avatar">🎯</div>
+                    <h3 class="player-name" id="p2-name">Player 2</h3>
+                    <span class="player-tier" id="p2-tier">Tier</span>
+                    <div class="player-stat-row">
+                        <span>High Score:</span>
+                        <strong id="p2-score">0</strong>
+                    </div>
+                    <div class="player-stat-row">
+                        <span>Avg Reaction:</span>
+                        <strong id="p2-rx">0 ms</strong>
+                    </div>
+                    <div class="player-stat-row">
+                        <span>Accuracy:</span>
+                        <strong id="p2-acc">0%</strong>
+                    </div>
+                    <div class="player-stat-row">
+                        <span>Skill Index:</span>
+                        <strong id="p2-index">0.0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Radar Chart & Statistical Table Grid -->
+            <div class="compare-details-grid">
+                <!-- 5-Axis Radar Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3 class="chart-title">5-Dimensional Cognitive Radar Profile</h3>
+                            <p class="chart-subtitle">Reflex Speed, Accuracy, Survival, Scoring, and Consistency</p>
+                        </div>
+                    </div>
+                    <div class="chart-body chart-body-radar">
+                        <canvas id="chart-radar"></canvas>
+                    </div>
+                </div>
+
+                <!-- Statistical Summary Table -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3 class="chart-title">Rigorous Statistical Metrics</h3>
+                            <p class="chart-subtitle">Descriptive and inferential analysis</p>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="cyber-table">
+                            <thead>
+                                <tr>
+                                    <th>Statistical Metric</th>
+                                    <th id="th-p1">Player 1</th>
+                                    <th id="th-p2">Player 2</th>
+                                    <th>Margin / Variance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="compare-table-body">
+                                <!-- Populated dynamically via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: GLOBAL LEADERBOARD -->
+        <section id="tab-leaderboard" class="tab-pane">
+            <div class="section-hero">
+                <div class="hero-text">
+                    <h2 class="hero-title">Global Vision-Gesture Leaderboard</h2>
+                    <p class="hero-subtitle">Ranked by Peak High Score, Cognitive Grade, and Skill Composite Index.</p>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-search-bar">
+                    <div class="search-input-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="leaderboard-search" class="cyber-input search-input" placeholder="Search pilots by username, display name, or skill tier...">
+                        <button id="btn-clear-search" class="search-clear-btn hidden" title="Clear Search">&times;</button>
+                    </div>
+                    <span id="search-count-badge" class="search-count-badge">Showing all pilots</span>
+                </div>
+                <div class="table-container">
+                    <table class="cyber-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Pilot Profile</th>
+                                <th>Skill Tier</th>
+                                <th>High Score</th>
+                                <th>Avg Score</th>
+                                <th>Avg Latency</th>
+                                <th>Accuracy</th>
+                                <th>Grade</th>
+                                <th>Skill Index</th>
+                                <th>Runs</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-table-body">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: SESSION LOGS -->
+        <section id="tab-history" class="tab-pane">
+            <div class="section-hero">
+                <div class="hero-text">
+                    <h2 class="hero-title">Individual Game Telemetry Logs</h2>
+                    <p class="hero-subtitle">Detailed session history persisted in SQLite database for the active pilot.</p>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-search-bar">
+                    <div class="search-input-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="leaderboard-search" class="cyber-input search-input" placeholder="Search pilots by username, display name, or skill tier...">
+                        <button id="btn-clear-search" class="search-clear-btn hidden" title="Clear Search">&times;</button>
+                    </div>
+                    <span id="search-count-badge" class="search-count-badge">Showing all pilots</span>
+                </div>
+                <div class="table-container">
+                    <table class="cyber-table">
+                        <thead>
+                            <tr>
+                                <th>Session ID</th>
+                                <th>Timestamp</th>
+                                <th>Score</th>
+                                <th>Duration</th>
+                                <th>Reaction Latency</th>
+                                <th>Accuracy</th>
+                                <th>Hazards Cleared</th>
+                                <th>Coins</th>
+                                <th>Max Combo</th>
+                                <th>Cause of Termination</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sessions-table-body">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: MAJOR PROJECT ARCHITECTURE & VIVA GUIDE -->
+        <section id="tab-architecture" class="tab-pane">
+            <div class="section-hero">
+                <div class="hero-text">
+                    <h2 class="hero-title">Final Year Major Project Architecture & Viva Guide</h2>
+                    <p class="hero-subtitle">Department of Computer Science & Engineering | Don Bosco Institute of Technology (VTU)</p>
+                </div>
+            </div>
+
+            <div class="arch-grid">
+                <div class="arch-card">
+                    <div class="arch-step">OBJECTIVE 1</div>
+                    <h3 class="arch-title">MediaPipe 3D Landmark Vision Engine</h3>
+                    <p class="arch-desc">
+                        Captures live 640x480 video at 30+ FPS, extracts 21 3D hand coordinates (x, y, z), and applies an <strong>Exponential Moving Average (EMA) Temporal Smoothing Filter</strong> (window = 5 frames) to eliminate optical sensor jitter.
+                    </p>
+                    <div class="arch-tech">Tech: OpenCV, Google MediaPipe, NumPy</div>
+                </div>
+
+                <div class="arch-card">
+                    <div class="arch-step">OBJECTIVE 2</div>
+                    <h3 class="arch-title">Geometric Classification & Virtual Input</h3>
+                    <p class="arch-desc">
+                        Employs vector angle calculations and finger-pip knuckle distance heuristics for deterministic, zero-training gesture recognition. Dispatches keystrokes via PyAutoGUI with dynamic software debouncing (&lt; 50ms latency).
+                    </p>
+                    <div class="arch-tech">Tech: Vector Geometry, PyAutoGUI, Debounce Cooldown</div>
+                </div>
+
+                <div class="arch-card">
+                    <div class="arch-step">OBJECTIVE 3</div>
+                    <h3 class="arch-title">Cyber Arcade Simulator & AI Coach</h3>
+                    <p class="arch-desc">
+                        2D arcade environment written in Pygame with obstacle physics, particle explosions, and an autonomous <strong>Heuristic AI Coaching layer</strong> that calculates hazard time-to-impact and issues tactical guidance.
+                    </p>
+                    <div class="arch-tech">Tech: Pygame 2D Engine, State Heuristics, Picture-in-Picture</div>
+                </div>
+
+                <div class="arch-card">
+                    <div class="arch-step">OBJECTIVE 4</div>
+                    <h3 class="arch-title">Enterprise Relational DB & Cryptography</h3>
+                    <p class="arch-desc">
+                        SQLite relational database storing user profiles, password authentication salted with <strong>PBKDF2-HMAC-SHA256 (100,000 rounds)</strong>, and indexed session logs for immutable telemetry recording.
+                    </p>
+                    <div class="arch-tech">Tech: SQLite 3, PBKDF2 Cryptography, Foreign Key Constraints</div>
+                </div>
+
+                <div class="arch-card">
+                    <div class="arch-step">OBJECTIVE 5</div>
+                    <h3 class="arch-title">Cognitive Telemetry & Comparative Analytics</h3>
+                    <p class="arch-desc">
+                        A RESTful web portal built on FastAPI and Chart.js calculating <strong>Cognitive Reaction Latency</strong>, Student's t-test variance metrics, and 5-axis head-to-head radar comparisons.
+                    </p>
+                    <div class="arch-tech">Tech: FastAPI, Uvicorn, Chart.js, HTML5/CSS3</div>
+                </div>
+
+                <div class="arch-card highlight-card">
+                    <div class="arch-step">VIVA DEFENSE</div>
+                    <h3 class="arch-title">Why This Qualifies as a Major Project</h3>
+                    <p class="arch-desc">
+                        Unlike basic toy scripts, this project unifies <strong>Computer Vision, Real-Time Operating System virtualization, Heuristic Artificial Intelligence, Cryptographic Security, and Statistical Human-Computer Interaction (HCI) telemetry</strong> into an end-to-end multi-tier architecture.
+                    </p>
+                    <div class="arch-tech">VTU Final Year Capstone Standard Met: 100%</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- AUTHENTICATION / USER SWITCHER MODAL -->
+    <div id="auth-modal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <button id="btn-close-modal" class="modal-close">&times;</button>
+            <div class="modal-tabs">
+                <button class="modal-tab active" data-auth-mode="login">Pilot Login</button>
+                <button class="modal-tab" data-auth-mode="register">Register New Pilot</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="form-login" class="auth-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="login-username" class="cyber-input" placeholder="e.g. alex_cyber" required>
+                    <div id="login-username-error" class="input-error-msg hidden"></div>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" class="cyber-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span>Authenticate & Access Telemetry</span>
+                </button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="form-register" class="auth-form hidden">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="reg-username" class="cyber-input" placeholder="e.g. pilot_007" required>
+                    <small class="input-rules-hint">Rules: 3-18 characters. Allowed: Letters, numbers, and [ _ - . @ ]</small>
+                    <div id="reg-username-error" class="input-error-msg hidden"></div>
+                </div>
+                <div class="form-group">
+                    <label>Display Name</label>
+                    <input type="text" id="reg-display-name" class="cyber-input" placeholder="e.g. John 'Striker' Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" class="cyber-input" placeholder="Min 4 characters" required>
+                </div>
+                <div class="form-group">
+                    <label>Avatar Emoji</label>
+                    <input type="text" id="reg-avatar" class="cyber-input" value="⚡" maxlength="2">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span>Create Profile & Save to SQLite</span>
+                </button>
+            </form>
+        </div>
+    <!-- MONGODB ATLAS CONFIG MODAL -->
+    <div id="mongo-modal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <button id="btn-close-mongo-modal" class="modal-close">&times;</button>
+            <h3 class="modal-title" style="margin-bottom: 8px; color: #10b981;">🍃 MongoDB Atlas Cloud Integration</h3>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 18px;">
+                Connect to your real-time MongoDB Atlas cluster to store user profiles, game scores, and cognitive telemetry in the cloud.
+            </p>
+            <form id="form-mongo-config">
+                <div class="form-group">
+                    <label>MongoDB Atlas Connection URI</label>
+                    <input type="text" id="mongo-uri-input" class="cyber-input" placeholder="mongodb+srv://<user>:<password>@cluster0.mongodb.net/..." required>
+                </div>
+                <div class="form-group">
+                    <label>Database Name</label>
+                    <input type="text" id="mongo-dbname-input" class="cyber-input" value="gaming_assistant" readonly>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span>Connect & Sync to MongoDB Atlas</span>
+                </button>
+            </form>
+            <div id="mongo-test-result" style="margin-top: 14px; font-size: 12px; display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
